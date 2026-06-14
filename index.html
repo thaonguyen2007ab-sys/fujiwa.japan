@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fujiwa Vietnam - Nước uống I-ON kiềm cao cấp sản xuất theo công nghệ Nhật Bản. Chung tay vì sức khỏe cộng đồng.">
+    <title>Fujiwa Vietnam | Nước I-ON Kiềm Cao Cấp</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* CSS Variables & Theming */
+        :root {
+            --brand-primary: #0056b3;
+            --brand-secondary: #00b4d8;
+            --bg-color: #fcfcfc;
+            --surface-color: #ffffff;
+            --text-main: #1a1a24;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 86, 179, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --brand-primary: #00b4d8;
+            --brand-secondary: #0056b3;
+            --bg-color: #0f1115;
+            --surface-color: #16181d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(22, 24, 29, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Utilities */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 8rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 86, 179, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 86, 179, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--brand-primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--brand-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 5rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 180, 216, 0.1), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(0, 86, 179, 0.05), transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-bottle-placeholder {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1/1.5;
+            background: linear-gradient(135deg, var(--surface-color), var(--bg-color));
+            border-radius: 30px;
+            border: 1px dashed var(--brand-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Giới Thiệu (About) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-placeholder {
+            border-radius: 24px;
+            aspect-ratio: 4/3;
+            background: var(--surface-color);
+            border: 1px dashed var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--brand-primary);
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Sản Phẩm (Products) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--surface-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-secondary);
+        }
+
+        .product-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: var(--bg-color);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border: 1px dashed var(--text-muted);
+        }
+
+        .product-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card p {
+            color: var(--brand-primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Lợi Ích (Benefits) */
+        .benefits-section {
+            background: var(--surface-color);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            background: var(--bg-color);
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--brand-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Công Nghệ (Technology) */
+        .tech-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tech-timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--brand-secondary);
+            top: 0; bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            background: var(--surface-color);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--brand-primary);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.2);
+        }
+
+        /* Đánh Giá (Testimonials) */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem;
+            border-radius: 24px;
+            background: var(--surface-color);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--brand-secondary);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Liên Hệ (Contact) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--brand-primary);
+            padding: 1rem;
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-form {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1115;
+            color: #ffffff;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .footer-desc {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-title { text-align: center; }
+            .hero-desc { text-align: center; margin: 0 auto 2.5rem; }
+            .hero-actions { justify-content: center; }
+            
+            .tech-timeline::before { left: 0; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 2rem;
+            }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 0; transform: translateX(-50%); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .section { padding: 5rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar glass" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-placeholder">FUJIWA.</a>
+            <ul class="nav-links">
+                <li><a href="#gioi-thieu">Giới Thiệu</a></li>
+                <li><a href="#san-pham">Sản Phẩm</a></li>
+                <li><a href="#loi-ich">Lợi Ích</a></li>
+                <li><a href="#cong-nghe">Công Nghệ</a></li>
+                <li><a href="#danh-gia">Đánh Giá</a></li>
+                <li><a href="#lien-he">Liên Hệ</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Chuyển đổi giao diện">
+                <i class="ph ph-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="trang-chu">
+        <div class="hero-bg"></div>
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <h1 class="hero-title">Nước Uống <br><span>I-ON Kiềm Cao Cấp</span></h1>
+                <p class="hero-desc">Sản xuất bằng công nghệ điện phân tiên tiến nhất từ Nhật Bản. Chung tay vì sức khỏe cộng đồng, mang đến nguồn nước giàu Hydrogen và vi khoáng thiết yếu.</p>
+                <div class="hero-actions">
+                    <a href="#san-pham" class="btn btn-primary">Khám Phá Sản Phẩm</a>
+                    <a href="#lien-he" class="btn btn-outline">Liên Hệ Ngay</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal delay-2">
+                <div class="hero-bottle-placeholder">
+                    <div>
+                        <i class="ph ph-drop" style="font-size: 3rem; color: var(--brand-secondary); margin-bottom: 1rem;"></i>
+                        <p>[Chèn Hình Ảnh Chai Nước Fujiwa Chính Thức Của Hãng]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" id="gioi-thieu">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-placeholder reveal">
+                    <p style="color: var(--text-muted);">[Chèn Hình Ảnh Nhà Máy / Đội Ngũ Fujiwa Vietnam]</p>
+                </div>
+                <div class="about-content reveal delay-2">
+                    <h2 class="section-title" style="text-align: left; font-size: 2.5rem;">Thương Hiệu Vì Sức Khỏe</h2>
+                    <h3 style="color: var(--text-main);">Sứ mệnh kiến tạo giá trị bền vững</h3>
+                    <p>Fujiwa Việt Nam tự hào mang đến cho người tiêu dùng giải pháp chăm sóc sức khỏe toàn diện từ bên trong. Chúng tôi khai thác mạch nước ngầm tinh khiết ở độ sâu 200m, kết hợp cùng dây chuyền công nghệ hiện đại 100% từ Nhật Bản.</p>
+                    <p>Với phương châm <strong>"Chung tay vì sức khỏe cộng đồng"</strong>, Fujiwa không chỉ cung cấp nước uống mà còn mang đến nguồn Hydrogen hoạt tính, giúp loại bỏ gốc tự do, chống lão hóa và cân bằng pH cơ thể hoàn hảo.</p>
+                    <a href="#cong-nghe" class="btn btn-outline" style="margin-top: 1rem;">Tìm Hiểu Công Nghệ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="san-pham" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+                <p class="section-subtitle">Đa dạng dung tích, đáp ứng mọi nhu cầu từ cá nhân, gia đình đến doanh nghiệp.</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card reveal delay-1">
+                    <div class="product-img-placeholder">[Hình Ảnh: Fujiwa 300ml]</div>
+                    <h3>Nước Uống I-ON Kiềm Fujiwa 300ml</h3>
+                    <p>Thùng 24 Chai</p>
+                    <a href="#lien-he" class="btn btn-outline" style="width: 100%;">Xem Chi Tiết</a>
+                </div>
+                
+                <div class="product-card reveal delay-2">
+                    <div class="product-img-placeholder">[Hình Ảnh: Fujiwa 450ml]</div>
+                    <h3>Nước Uống I-ON Kiềm Fujiwa 450ml</h3>
+                    <p>Thùng 24 Chai</p>
+                    <a href="#lien-he" class="btn btn-primary" style="width: 100%;">Đăng Ký Mua</a>
+                </div>
+
+                <div class="product-card reveal delay-3">
+                    <div class="product-img-placeholder">[Hình Ảnh: Fujiwa 1250ml]</div>
+                    <h3>Nước Uống I-ON Kiềm Fujiwa 1250ml</h3>
+                    <p>Thùng 12 Chai</p>
+                    <a href="#lien-he" class="btn btn-outline" style="width: 100%;">Xem Chi Tiết</a>
+                </div>
+
+                <div class="product-card reveal delay-1">
+                    <div class="product-img-placeholder">[Hình Ảnh: Fujiwa 18L]</div>
+                    <h3>Nước Uống I-ON Kiềm Fujiwa 18L</h3>
+                    <p>Bình Gia Đình / Văn Phòng</p>
+                    <a href="#lien-he" class="btn btn-outline" style="width: 100%;">Xem Chi Tiết</a>
+                </div>
+
+                <div class="product-card reveal delay-2">
+                    <div class="product-img-placeholder">[Hình Ảnh: Fujiwa Speed 390ml]</div>
+                    <h3>Nước Bù Điện Giải Fujiwa Speed</h3>
+                    <p>Chai 390ml</p>
+                    <a href="#lien-he" class="btn btn-outline" style="width: 100%;">Xem Chi Tiết</a>
+                </div>
+
+                <div class="product-card reveal delay-3">
+                    <div class="product-img-placeholder">[Hình Ảnh: Nước Hydrogen]</div>
+                    <h3>Nước Uống Giàu Hydrogen Cao Cấp</h3>
+                    <p>Hộp 12 Túi / Lon 330ml</p>
+                    <a href="#lien-he" class="btn btn-outline" style="width: 100%;">Xem Chi Tiết</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section benefits-section" id="loi-ich">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Giá Trị Cốt Lõi Cho Sức Khỏe</h2>
+                <p class="section-subtitle">Khám phá lý do hàng triệu khách hàng tin chọn nước I-ON kiềm Fujiwa mỗi ngày.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal delay-1">
+                    <i class="ph ph-activity benefit-icon"></i>
+                    <h4>Độ pH 8.5 - 9.5 Lý Tưởng</h4>
+                    <p class="text-muted">Tính kiềm tự nhiên cao giúp trung hòa axit dư thừa, cân bằng môi trường pH trong cơ thể, hỗ trợ tốt cho hệ tiêu hóa và dạ dày.</p>
+                </div>
+                <div class="benefit-card reveal delay-2">
+                    <i class="ph ph-shield-check benefit-icon"></i>
+                    <h4>Giàu Hydrogen Hoạt Tính</h4>
+                    <p class="text-muted">Chứa lượng lớn Hydrogen giúp loại bỏ các gốc Oxy tự do, làm chậm quá trình lão hóa tế bào và ngăn ngừa bệnh tật hiệu quả.</p>
+                </div>
+                <div class="benefit-card reveal delay-3">
+                    <i class="ph ph-drop benefit-icon"></i>
+                    <h4>Cụm Phân Tử Nước Siêu Nhỏ</h4>
+                    <p class="text-muted">Kích thước phân tử nhỏ bằng 1/5 nước thông thường, tăng khả năng thẩm thấu sâu, bù nước nhanh chóng và thanh lọc giải độc cơ thể.</p>
+                </div>
+                <div class="benefit-card reveal delay-4">
+                    <i class="ph ph-lightning benefit-icon"></i>
+                    <h4>Bổ Sung Vi Khoáng Tự Nhiên</h4>
+                    <p class="text-muted">Giữ lại hoàn toàn các khoáng chất thiết yếu (Ca2+, Na+, K+, Mg2+) giúp cơ thể hấp thu tốt, tăng cường sức đề kháng và năng lượng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="cong-nghe">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Công Nghệ Nhật Bản Đỉnh Cao</h2>
+                <p class="section-subtitle">Quy trình sản xuất khép kín, an toàn và đạt tiêu chuẩn chất lượng quốc tế.</p>
+            </div>
+
+            <div class="tech-timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--brand-primary); margin-bottom: 0.5rem;">01. Lọc Trọng Lực Tiên Tiến</h3>
+                        <p class="text-muted">Khai thác từ mạch nước ngầm 200m, trải qua hệ thống lọc đa tầng giúp loại bỏ hoàn toàn tạp chất, kim loại nặng và vi khuẩn mà vẫn giữ lại vi khoáng.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--brand-primary); margin-bottom: 0.5rem;">02. Điện Phân Phân Tách Màng</h3>
+                        <p class="text-muted">Nước đi qua buồng điện phân chứa các tấm điện cực Platinum & Titanium, tái cấu trúc phân tử nước, tạo ra nước có tính kiềm cao và giàu Hydrogen.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--brand-primary); margin-bottom: 0.5rem;">03. Khử Trùng Bằng Tia UV & Ozone</h3>
+                        <p class="text-muted">Đảm bảo độ tinh khiết tuyệt đối 100% trước khi được chiết rót vào chai trong môi trường phòng sạch khép kín hoàn toàn tự động.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: var(--brand-primary); margin-bottom: 0.5rem;">04. Kiểm Định Chất Lượng Khắt Khe</h3>
+                        <p class="text-muted">Mỗi lô sản phẩm đều được kiểm tra đạt GIẤY CHỨNG NHẬN TIÊU CHUẨN SẢN PHẨM và hệ thống ISO trước khi phân phối ra thị trường.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="danh-gia" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Khách Hàng & Chuyên Gia Nói Gì?</h2>
+                <p class="section-subtitle">Sự tin tưởng của quý khách hàng là minh chứng rõ ràng nhất cho chất lượng của Fujiwa.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal delay-1">
+                    <i class="ph ph-quotes quote-icon"></i>
+                    <p>"Tôi đã sử dụng nước điện giải ion kiềm của Fujiwa trong nhiều năm và cảm thấy sức khỏe được cải thiện, cơ thể luôn cảm thấy rất khỏe mạnh và tràn đầy năng lượng."</p>
+                    <div class="testi-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4 style="font-size: 1rem;">Ông Trần Văn Mười</h4>
+                            <span class="text-muted" style="font-size: 0.85rem;">Phó Chủ Tịch TBA</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card reveal delay-2">
+                    <i class="ph ph-quotes quote-icon"></i>
+                    <p>"Sau chuyến thăm nhà máy, tôi đã quyết định dùng nước ion kiềm Fujiwa trong hơn 2 năm qua để cải thiện vấn đề da liễu. Thật tuyệt vời, tình trạng da đã được cải thiện đáng kể."</p>
+                    <div class="testi-author">
+                        <div class="author-avatar">AT</div>
+                        <div>
+                            <h4 style="font-size: 1rem;">CEO Ánh Tuyết</h4>
+                            <span class="text-muted" style="font-size: 0.85rem;">Doanh Nhân</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal delay-3">
+                    <i class="ph ph-quotes quote-
